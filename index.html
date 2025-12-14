@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>跨年礼物 · Happy New Year</title>
+    <meta name="description" content="跨年倒计时、烟花、钟声、彩蛋礼物与互动小剧场" />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- 轻量烟花库（CDN，可替换成本地实现） -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  </head>
+  <body>
+    <!-- 启动引导：用于解锁音频播放权限 -->
+    <div id="gate" class="gate">
+      <div class="gate-card">
+        <h1>准备好迎接 2026 吗？</h1>
+        <p>点击下方按钮开启音效与动效，一起倒数跨年～</p>
+        <button id="startBtn" class="btn primary">点击开始</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1>新年 · 小小仪式感</h1>
+      <p>倒计时 · 钟声 · 烟花 · 彩蛋 · 小剧场</p>
+    </header>
+
+    <!-- 区块 1：跨年仪式区 -->
+    <section id="ceremony" class="section ceremony">
+      <div class="countdown" id="countdown">
+        <div class="time"><span id="dd">00</span><small>天</small></div>
+        <div class="time"><span id="hh">00</span><small>时</small></div>
+        <div class="time"><span id="mm">00</span><small>分</small></div>
+        <div class="time"><span id="ss">00</span><small>秒</small></div>
+      </div>
+      <div id="celebration" class="celebration hidden">
+        <h2>新年快乐！🎉</h2>
+        <p id="celeText">愿你在新的一年里，平安顺遂、心想事成、被温柔以待。</p>
+        <div class="cele-controls">
+          <button id="replayChime" class="btn">再敲一次钟声</button>
+          <button id="toggleBgm" class="btn">播放 BGM</button>
+        </div>
+      </div>
+      <audio id="chime" preload="auto">
+        <source src="assets/chime.mp3" type="audio/mpeg" />
+      </audio>
+      <audio id="bgm" preload="auto" loop>
+        <source src="assets/bgm.mp3" type="audio/mpeg" />
+      </audio>
+    </section>
+
+    <!-- 区块 2：彩蛋礼物区 -->
+    <section class="section gifts">
+      <h2>彩蛋礼物</h2>
+      <p class="sub">页面散落着小惊喜，移动鼠标看看，点一点会有惊喜～</p>
+      <div id="giftCanvas" class="gift-canvas"></div>
+    </section>
+
+    <!-- 区块 3：小剧场（简版占位，可迭代） -->
+    <section class="section theater" id="theater">
+      <h2>莎莎 & 王楚钦 · 小剧场</h2>
+      <div id="theaterStage" class="stage"></div>
+    </section>
+
+    <!-- 区块 4：寄语 -->
+    <section class="section wishes">
+      <h2>写给你的新年寄语</h2>
+      <p id="wishText">无论过去这一年经历了什么，感谢你一直在我身边。愿新的一年里，我们都拥有更笃定的心、更多的笑容，以及一次又一次的好天气。</p>
+      <button id="nextYearBtn" class="btn subtle">明年这个时候再来看看</button>
+    </section>
+
+    <!-- 模态框（礼物卡片） -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card" role="document">
+        <button class="modal-close" aria-label="关闭" data-close>×</button>
+        <div class="modal-content" id="modalContent"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <small>© 2025 · GitHub Pages</small>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+  </html>
+
